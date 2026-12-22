@@ -1,0 +1,14 @@
+# Install the matching PyTorch and torchvision builds first. See docs/REPRODUCING.md.
+timm==1.0.20
+numpy==2.1.3
+scipy==1.15.3
+scikit-learn==1.6.1
+albumentations==2.0.8
+Pillow==12.2.0
+PyYAML==6.0.2
+thop==0.1.1.post2209072238
+onnx==1.19.1
+onnxruntime==1.32.0
+matplotlib==3.10.0
+opencv-python-headless==4.12.0.88
+PyMuPDF>=1.24

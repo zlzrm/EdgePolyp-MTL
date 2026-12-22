@@ -1,0 +1,43 @@
+run: fold0_diag
+fold: 0
+seed: 42
+size: 352
+batch_size: 16
+pin_memory: true
+num_workers: 4
+epochs: 50
+warmup_epochs: 3
+encoder_lr: 0.0001
+head_lr: 0.0005
+weight_decay: 0.0001
+max_norm: 5.0
+backbone: mobilenetv3_large_100
+pretrained_tag: ra_in1k
+experiments:
+  vanilla_plus_omf_fixed:
+    use_lbadd: false
+    use_omf: true
+    detach_mask: true
+    weighting_mode: fixed
+    cls_loss_weight: 1.0
+  vanilla_plus_lbadd_fixed:
+    use_lbadd: true
+    use_omf: false
+    detach_mask: false
+    weighting_mode: fixed
+    edge_loss_weight: 0.3
+    cls_loss_weight: 1.0
+  edgepolyp_fixed_balanced:
+    use_lbadd: true
+    use_omf: true
+    detach_mask: true
+    weighting_mode: fixed
+    edge_loss_weight: 0.3
+    cls_loss_weight: 1.0
+  edgepolyp_bounded_uw:
+    use_lbadd: true
+    use_omf: true
+    detach_mask: true
+    weighting_mode: bounded_uw
+    edge_loss_weight: 0.2
+    cls_loss_weight: 1.0

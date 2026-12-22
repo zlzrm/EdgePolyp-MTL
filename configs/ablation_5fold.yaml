@@ -1,0 +1,47 @@
+seed: 42
+size: 352
+batch_size: 16
+pin_memory: true
+num_workers: 4
+epochs: 50
+warmup_epochs: 3
+encoder_lr: 0.0001
+head_lr: 0.0005
+weight_decay: 0.0001
+max_norm: 5.0
+backbone: mobilenetv3_large_100
+pretrained_tag: ra_in1k
+experiments:
+  M0_vanilla_mtl:
+    use_lbadd: false
+    use_omf: false
+    detach_mask: false
+    weighting_mode: fixed
+    cls_loss_weight: 1.0
+  M1_plus_lbadd:
+    use_lbadd: true
+    use_omf: false
+    detach_mask: false
+    weighting_mode: fixed
+    edge_loss_weight: 0.3
+    cls_loss_weight: 1.0
+  M2_plus_omf:
+    use_lbadd: false
+    use_omf: true
+    detach_mask: true
+    weighting_mode: fixed
+    cls_loss_weight: 1.0
+  M3_full_raw_uw:
+    use_lbadd: true
+    use_omf: true
+    detach_mask: true
+    weighting_mode: raw_uw
+    edge_loss_weight: 1.0
+    cls_loss_weight: 1.0
+  M4_edgepolyp_proposed:
+    use_lbadd: true
+    use_omf: true
+    detach_mask: true
+    weighting_mode: bounded_uw
+    edge_loss_weight: 0.2
+    cls_loss_weight: 1.0

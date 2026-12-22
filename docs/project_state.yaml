@@ -1,0 +1,21 @@
+project_id: PROJ-POLYP-EDGE-01
+locked_config:
+  model: EdgePolyp-MTL
+  variant: M1_plus_lbadd
+  evidence: results/tables/table2_ablation_summary.csv
+  encoder: mobilenetv3_large_100.ra_in1k
+  use_lbadd: true
+  use_omf: false
+  weighting_mode: fixed
+  edge_loss_weight: 0.3
+  cls_loss_weight: 1.0
+  pos_weight: n_neg_train / n_pos_train
+  design_ablations:
+  - M2_plus_omf
+  - M3_full_raw_uw
+  - M4_edgepolyp_proposed
+  main_resolution: 352x352
+  ablation_resolution: 256x256
+  data_route: BKAI-IGH NeoPolyp (5-fold) + Kvasir-SEG (zero-shot segmentation)
+  seed: 42
+  benchmark: ONNX Runtime CPU + PyTorch CUDA FP16

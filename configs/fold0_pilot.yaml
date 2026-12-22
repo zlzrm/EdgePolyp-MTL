@@ -1,0 +1,25 @@
+fold: 0
+seed: 42
+size: 352
+batch_size: 16
+pin_memory: true
+worker_candidates: [0, 2, 4]
+epochs: 50
+warmup_epochs: 3
+encoder_lr: 0.0001
+head_lr: 0.0005
+weight_decay: 0.0001
+max_norm: 5.0
+backbone: mobilenetv3_large_100
+pretrained_tag: ra_in1k
+experiments:
+  vanilla_mtl:
+    use_lbadd: false
+    use_omf: false
+    detach_mask: false
+    uncertainty: false
+  edgepolyp_mtl:
+    use_lbadd: true
+    use_omf: true
+    detach_mask: true
+    uncertainty: true
